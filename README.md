@@ -11,7 +11,7 @@ This repository is ready to run from its root. The dashboard loads the included 
 1. Connect the GitHub account that owns this repository to [Streamlit Community Cloud](https://share.streamlit.io/). Allow access to the private repository if needed.
 2. Select **Create app → Yup, I have an app**. Choose the repository, the **main** branch and **app.py** as the main file. The file should appear alongside requirements.txt and the data folder in the repository root.
 3. In **Advanced settings**, choose **Python 3.12**. Leave secrets empty. Select **Deploy** and check the audience settings before sharing the app URL.
-4. Verify the default result is **Supplier A, 70.00**. Switch to **Kaggle orders → Electronics** and check that **Alpha_Inc** scores **80.56**. Test **Save run** and **Export CSV**.
+4. Verify the default result is **Alpha_Inc, 70.00**. Switch to **Kaggle orders → Electronics** and check that **Alpha_Inc** scores **80.56**. Test **Save run** and **Export CSV**.
 
 Community Cloud runs the dashboard directly. Keep the local launcher for use on your own computer. Each hosted session holds its 20 most recent saved runs in memory. Refreshing or disconnecting can clear history. Download a CSV to retain a comparison. Upload only non-confidential sample data. The hosted dashboard accepts files up to 20 MB and up to 100 distinct suppliers per CSV.
 
@@ -29,9 +29,9 @@ If the command is missing, verify your Python installation. If port 8501 is busy
 ## First demonstration
 
 1. Keep **TechVision offers** and **Balanced**. The case is a fictional order of 100 laptops. The total prices assume the same order quantity and specification.
-2. On **Overview**, compare A and D. A gains 10 points on quality and 2.5 on delivery. D gains about 5.83 on price. Both earn 15 for reliability. A leads by 6.67.
-3. Open **Data & model**, select A and inspect its four scores. Choose **Edit offers** to add, change or remove rows, then apply. Download the offers to retain edits. **Restore slide values** returns to the original classroom case.
-4. Open **What-if analysis**. Choose **Quality first** in the sidebar for a tie between A and C at 72.50. Choose **Fast delivery** to make E the preferred supplier. Use the individual sliders to test your own trade-offs. The total must equal 100%.
+2. On **Overview**, compare Alpha_Inc and Delta_Logistics. Alpha_Inc gains 10 points on quality and 2.5 on delivery. Delta_Logistics gains about 5.83 on price. Both earn 15 for reliability. Alpha_Inc leads by 6.67.
+3. Open **Data & model**, select Alpha_Inc and inspect its four scores. Choose **Edit offers** to add, change or remove rows, then apply. Download the offers to retain edits. **Restore slide values** returns to the original classroom case.
+4. Open **What-if analysis**. Choose **Quality first** in the sidebar for a tie between Alpha_Inc and Gamma_Co at 72.50. Choose **Fast delivery** to make Epsilon_Group the preferred supplier. Use the individual sliders to test your own trade-offs. The total must equal 100%.
 5. Click **Save run**, then **Saved runs**. Export a ranking to CSV to keep the inputs, scores, points and weights. Saved reports are snapshots. They do not overwrite the original data.
 6. Reset the weights. Switch **Data source** to **Kaggle orders** and select **Electronics**. Alpha_Inc scores 80.56 with the default weights. Choose **Cost first** to see Gamma_Co lead instead. These are historical category comparisons. No laptop bids are inferred from them.
 
@@ -49,9 +49,9 @@ results = rank_suppliers(offers, weights)
 print(results[["Rank", "Supplier", "Total"]].round(2))
 ```
 
-The proposed weights come from slides 5 and 8. The alternate profiles are illustrative assumptions for sensitivity analysis. The prices and ratings come directly from slide 5. Slide 6 gives the verification target.
+The proposed weights come from slides 5 and 8. The alternate profiles are illustrative assumptions for sensitivity analysis. The fictional offers use supplier names from the procurement CSV in Greek alphabet order. The prices and ratings come directly from slide 5. Slide 6 gives the verification target.
 
-| Criterion | Min–max score | A input | A score | Weight | A points |
+| Criterion | Min–max score | Alpha_Inc input | Alpha_Inc score | Weight | Alpha_Inc points |
 |---|---|---:|---:|---:|---:|
 | Price | 100 × (max − x) / range | €45,000 | 50 | 35% | 17.50 |
 | Quality | 100 × (x − min) / range | 9/10 | 66.667 | 30% | 20.00 |
@@ -61,13 +61,13 @@ The proposed weights come from slides 5 and 8. The alternate profiles are illust
 
 Range means maximum minus minimum across eligible suppliers. A constant criterion gives all suppliers full credit. Weighted points equal the unrounded score times the percentage weight divided by 100. The total is the sum of those four contributions. Scores equal to ten decimal places share the same competition rank. Display rounding occurs after ranking.
 
-| Rank | Supplier | Model total | Slide 6 |
-|---:|---|---:|---:|
-| 1 | A | 70.00 | 70.0 |
-| 2 | D | 63.33 | 63.3 |
-| 3 | C | 57.50 | 57.5 |
-| 4 | E | 51.67 | 51.7 |
-| 5 | B | 35.00 | 35.0 |
+| Rank | Slide label | Supplier | Model total | Slide 6 |
+|---:|---|---|---:|---:|
+| 1 | A | Alpha_Inc | 70.00 | 70.0 |
+| 2 | D | Delta_Logistics | 63.33 | 63.3 |
+| 3 | C | Gamma_Co | 57.50 | 57.5 |
+| 4 | E | Epsilon_Group | 51.67 | 51.7 |
+| 5 | B | Beta_Supplies | 35.00 | 35.0 |
 
 The sensitivity chart samples a selected criterion every five percentage points from zero to 100. The remaining weights keep their relative proportions, or split equally when their original sum is zero. Crossings between sample points are approximate. Relative scores depend on the comparison set. A zero is the weakest observed value and does not imply failure. Confirm hard constraints such as budgets or mandatory deadlines separately.
 

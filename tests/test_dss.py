@@ -15,23 +15,30 @@ class TestScoring(unittest.TestCase):
     def setUp(self):
         self.offers = pd.read_csv(DATA / "techvision.csv")
 
+    def test_demo_supplier_names(self):
+        names = set(pd.read_csv(DATA / "procurement.csv").Supplier)
+        self.assertEqual(set(self.offers.Supplier), names)
+        example = pd.read_csv(DATA.parent / "examples" / "techvision_ranking.csv")
+        self.assertEqual(list(example.Supplier), list(rank_suppliers(self.offers).Supplier))
+
     def test_slide_six(self):
         r = rank_suppliers(self.offers)
-        self.assertEqual(list(r.Supplier), ["Supplier "+c for c in "ADCEB"])
+        self.assertEqual(list(r.Supplier), ["Alpha_Inc", "Delta_Logistics", "Gamma_Co",
+                                            "Epsilon_Group", "Beta_Supplies"])
         self.assertEqual(list(r.Total.round(1)), [70.0, 63.3, 57.5, 51.7, 35.0])
         for c, expected in zip(CRITERIA, [17.5, 20, 17.5, 15]):
             self.assertAlmostEqual(r.iloc[0][c + " points"], expected)
 
     def test_directions(self):
-        for c, name in zip(CRITERIA, ["B", "C", "E", "A"]):
+        for c, name in zip(CRITERIA, ["Beta_Supplies", "Gamma_Co", "Epsilon_Group", "Alpha_Inc"]):
             r = rank_suppliers(self.offers, {k:100 if c == k else 0 for k in CRITERIA})
-            self.assertIn("Supplier "+name, winners(r))
+            self.assertIn(name, winners(r).split(", "))
             self.assertEqual(r.Total.max(), 100)
             self.assertEqual(r.Total.min(), 0)
 
     def test_tie(self):
         r = rank_suppliers(self.offers, PROFILES["Quality first"])
-        self.assertEqual(winners(r), "Supplier A, Supplier C")
+        self.assertEqual(winners(r), "Alpha_Inc, Gamma_Co")
         self.assertEqual(list(r.Rank), [1,1,3,4,5])
 
     def test_constant(self):
@@ -53,10 +60,10 @@ class TestScoring(unittest.TestCase):
 
     def test_what_if(self):
         r = rank_suppliers(self.offers, PROFILES["Fast delivery"])
-        self.assertEqual(winners(r), "Supplier E")
+        self.assertEqual(winners(r), "Epsilon_Group")
         series = sweep(self.offers, DEFAULT, "Price")
-        self.assertEqual(series.loc[100].idxmax(), "Supplier B")
-        self.assertAlmostEqual(series.loc[35,"Supplier A"], 70)
+        self.assertEqual(series.loc[100].idxmax(), "Beta_Supplies")
+        self.assertAlmostEqual(series.loc[35,"Alpha_Inc"], 70)
 
     def test_sqlite(self):
         with TemporaryDirectory() as tmp:

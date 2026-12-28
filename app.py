@@ -94,7 +94,7 @@ def load_data():
             st.stop()
         return metrics, f"{source} / {category}", audit, data
     if upload is None:
-        st.caption("TechVision Solutions GmbH · 100 laptops · Fictional offers")
+        st.caption("TechVision Solutions GmbH · 100 laptops · Fictional offers using procurement dataset names")
     else:
         st.caption("Total price in euros · Lead time in days · Ratings out of 10")
     if upload is None and "edited" in state:
